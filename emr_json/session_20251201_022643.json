@@ -1,0 +1,18 @@
+{
+    "general_info": {
+        "patient_name": "Jessica Smith",
+        "age": "27",
+        "gender": "female"
+    },
+    "medical_history": {
+        "conditions": [],
+        "surgeries": [
+            "appendectomy (appendix removed, ~4 years ago)"
+        ],
+        "allergies": []
+    },
+    "medications": {
+        "current": [],
+        "past": []
+    }
+}

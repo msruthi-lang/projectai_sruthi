@@ -1,0 +1,21 @@
+{
+    "general_info": {
+        "patient_name": "clear shoe",
+        "age": "31",
+        "gender": "female"
+    },
+    "medical_history": {
+        "conditions": [
+            "PCOS"
+        ],
+        "surgeries": [],
+        "allergies": []
+    },
+    "medications": {
+        "current": [
+            "Prenatal vitamin (daily)",
+            "Metformin (occasional use)"
+        ],
+        "past": []
+    }
+}
