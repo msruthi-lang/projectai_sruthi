@@ -1,7 +1,7 @@
 import assemblyai as aai
 import os
 
-aai.settings.api_key = "83e9637e17f14f37aa622e34f5560635"
+aai.settings.api_key = os.getenv("ASSEMBLYAI_API_KEY")
 
 audio_folder = "United-Syn-Med/data/audio"
 validation_folder = os.path.join(audio_folder, "validation")
