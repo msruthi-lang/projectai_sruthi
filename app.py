@@ -2,7 +2,7 @@
 import streamlit as st
 import json
 from datetime import datetime
-from transcription import TranscriptionManager  # Changed import
+from transcription import TranscriptionManager
 from emr_conversion import convert_transcript_to_emr
 import os
 
@@ -35,7 +35,7 @@ def save_emr_json(emr_data, transcript_filename):
     
     return json_filename
 
-st.set_page_config(page_title="Speech to EMR", page_icon="🏥", layout="wide")
+st.set_page_config(page_title="Speech to EMR", layout="wide")
 st.title("Speech to EMR Conversion")
 st.markdown("Real-time speech to EMR tool powered by Speechmatics")
 
@@ -60,15 +60,13 @@ with col1:
                 st.session_state.transcript_text = transcript_parts
                 st.session_state.transcription_manager = None
                 
-                # Automatically run EMR json conversion from emr_conversion.py
+                # Automatically run EMR json conversion after transcription
                 if transcript_parts:
                     full_transcript = "\n".join(transcript_parts)
                     emr_data = convert_transcript_to_emr(full_transcript)
                     
                     if emr_data:
                         st.session_state.emr_data = emr_data
-                        
-                        # Save files
                         transcript_file = save_transcript(transcript_parts)
                         json_file = save_emr_json(emr_data, transcript_file)
             st.rerun()
@@ -85,11 +83,10 @@ with col1:
             st.markdown(" ".join(st.session_state.transcript_text))
         else:
             st.info("Click 'Start Recording' to begin transcription")
-    
-    # Auto-refresh while recording
+
     if st.session_state.is_recording:
         import time
-        time.sleep(0.5)
+        time.sleep(0.5) # can lower this
         st.rerun()
 
 with col2:
