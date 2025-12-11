@@ -1,0 +1,20 @@
+services:
+  speech-to-emr:
+    build: .
+    container_name: speech-to-emr-app
+    ports:
+      - "8501:8501"
+    environment:
+      - SPEECHMATICS_API_KEY=${SPEECHMATICS_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      # Mount directories to persist data
+      - ./transcripts:/app/transcripts
+      - ./emr_json:/app/emr_json
+      # Mount audio device (Linux)
+      - /dev/snd:/dev/snd
+    devices:
+      # Grant access to audio devices
+      - /dev/snd:/dev/snd
+    privileged: true  # Required for audio access
+    restart: unless-stopped

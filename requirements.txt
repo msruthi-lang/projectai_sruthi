@@ -1,0 +1,5 @@
+streamlit
+speechmatics-python
+pyaudio
+httpx
+openai

@@ -1,0 +1,16 @@
+{
+    "general_info": {
+        "patient_name": "",
+        "age": "",
+        "gender": ""
+    },
+    "medical_history": {
+        "conditions": [],
+        "surgeries": [],
+        "allergies": []
+    },
+    "medications": {
+        "current": [],
+        "past": []
+    }
+}
